@@ -1,23 +1,63 @@
 # New Laravel + React Project
 
-Use the **planner** agent to kick off a new Laravel + React (Inertia.js) project.
+Starts a new Laravel + React (Inertia.js) project from scratch.
 
-Ask the user for:
-1. Project name
-2. Main purpose / description
-3. Key features to build
-4. Visibility (public site, private app, or both)
-5. Deployment target (if known)
+Project name: **$ARGUMENTS**
 
-Then:
-1. Run the planner agent to produce the full task breakdown.
-2. Install the project fresh:
+## Step 1 — Gather requirements
+
+Ask the user for the following before doing anything:
+1. Main purpose / description of the project
+2. Key features to build (list them)
+3. Public-facing pages (needed for SEO planning)
+4. Whether authentication is needed (it is installed by default via Breeze)
+5. Deployment target (VPS, Forge, shared hosting, or unknown)
+
+## Step 2 — Plan with the planner agent
+
+Use the **planner** agent to produce a full task breakdown:
+- Database schema
+- Backend tasks (models, controllers, routes)
+- Frontend tasks (pages, components)
+- SEO tasks
+- Deploy tasks
+
+## Step 3 — Install Laravel fresh
+
 ```bash
+cd c:/laragon/www
 composer create-project laravel/laravel $ARGUMENTS
 cd $ARGUMENTS
 composer require laravel/breeze --dev
 php artisan breeze:install react --ssr
-npm install && npm run build
+npm install
+npm run build
 php artisan migrate
 ```
-3. Coordinate backend, frontend, seo, and deployer agents based on the plan.
+
+## Step 4 — Verify installation
+
+```bash
+php artisan --version
+node --version
+ls resources/js/Pages/
+ls bootstrap/ssr/
+```
+
+Confirm:
+- [ ] Laravel is installed
+- [ ] Breeze React SSR is installed
+- [ ] `bootstrap/ssr/ssr.jsx` exists
+- [ ] Default migrations ran (users, sessions, cache, jobs tables)
+
+## Step 5 — Coordinate agents
+
+Based on the planner's task breakdown, work through tasks in this order:
+1. **database agent** — create all migrations first
+2. **backend agent** — models, controllers, routes
+3. **frontend agent** — pages and components
+4. **seo agent** — meta tags, sitemap, robots.txt
+5. **deployer agent** — when ready to deploy
+
+Do not start frontend work before the backend routes exist.
+Do not start SEO work before the pages exist.
