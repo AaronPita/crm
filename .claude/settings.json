@@ -1,0 +1,81 @@
+{
+    "permissions": {
+        "allow": [
+            "Bash(git status*)",
+            "Bash(git diff*)",
+            "Bash(git log*)",
+            "Bash(git branch*)",
+            "Bash(git show*)",
+            "Bash(git stash list*)",
+            "Bash(git add*)",
+            "Bash(npm run build*)",
+            "Bash(npm run dev*)",
+            "Bash(npm install*)",
+            "Bash(npm ci*)",
+            "Bash(composer install*)",
+            "Bash(composer dump-autoload*)",
+            "Bash(php artisan list*)",
+            "Bash(php artisan route:list*)",
+            "Bash(php artisan migrate:status*)",
+            "Bash(php artisan test*)",
+            "Bash(php artisan --version*)",
+            "Bash(php artisan optimize*)",
+            "Bash(php artisan config:cache*)",
+            "Bash(php artisan route:cache*)",
+            "Bash(php artisan view:cache*)",
+            "Bash(php artisan optimize:clear*)",
+            "Bash(./vendor/bin/pest*)",
+            "Bash(./vendor/bin/pint*)",
+            "Bash(node --version*)",
+            "Bash(php --version*)",
+            "Bash(composer --version*)",
+            "Bash(ls *)",
+            "Bash(cat composer.json*)",
+            "Bash(cat package.json*)"
+        ],
+        "deny": [
+            "Bash(php artisan migrate:fresh*)",
+            "Bash(php artisan db:wipe*)",
+            "Bash(rm -rf*)",
+            "Bash(git push --force*)",
+            "Bash(git reset --hard*)"
+        ]
+    },
+    "hooks": {
+        "PostToolUse": [
+            {
+                "matcher": "Write|Edit",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "bash \"c:/laragon/www/.claude/hooks/pint.sh\"",
+                        "timeout": 15000
+                    }
+                ]
+            }
+        ],
+        "PreToolUse": [
+            {
+                "matcher": "Bash",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "bash \"c:/laragon/www/.claude/hooks/pre-commit.sh\"",
+                        "timeout": 5000
+                    }
+                ]
+            }
+        ],
+        "SessionStart": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "bash \"c:/laragon/www/.claude/hooks/session-start.sh\"",
+                        "timeout": 10000
+                    }
+                ]
+            }
+        ]
+    }
+}
