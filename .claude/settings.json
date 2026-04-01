@@ -52,6 +52,21 @@
                         "timeout": 15000
                     }
                 ]
+            },
+            {
+                "matcher": "Bash",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "bash \"c:/laragon/www/.claude/hooks/post-build.sh\"",
+                        "timeout": 10000
+                    },
+                    {
+                        "type": "command",
+                        "command": "bash \"c:/laragon/www/.claude/hooks/post-optimize.sh\"",
+                        "timeout": 10000
+                    }
+                ]
             }
         ],
         "PreToolUse": [
@@ -61,6 +76,11 @@
                     {
                         "type": "command",
                         "command": "bash \"c:/laragon/www/.claude/hooks/pre-commit.sh\"",
+                        "timeout": 5000
+                    },
+                    {
+                        "type": "command",
+                        "command": "bash \"c:/laragon/www/.claude/hooks/pre-push.sh\"",
                         "timeout": 5000
                     }
                 ]

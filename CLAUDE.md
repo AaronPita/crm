@@ -77,7 +77,8 @@ Este es el directorio raíz de desarrollo local en Laragon (`c:\laragon\www`). C
 | `reviewer` | Code review antes de commitear o abrir PR |
 | `accessibility` | Auditoría WCAG 2.1 AA: ARIA, contraste, teclado, formularios |
 | `performance` | Bundle size, N+1 queries, Core Web Vitals, caché |
-| `deployer` | Preparar producción, CI/CD, configuración de servidor |
+| `pre-deploy` | Validación pre-deploy: tests, build, APP_DEBUG, secretos, console.logs |
+| `deployer` | Preparar producción, CI/CD, VPS, Forge, FTP automatizado |
 
 ## Skills disponibles
 
@@ -92,7 +93,9 @@ Este es el directorio raíz de desarrollo local en Laragon (`c:\laragon\www`). C
 | `/review` | Code review del diff antes de commitear |
 | `/optimize [proyecto]` | Build frontend + cachés Laravel en un solo comando |
 | `/db [consulta]` | Explora MySQL vía MCP: tablas, schema, datos de desarrollo |
-| `/deploy [entorno]` | Despliega el proyecto al entorno indicado |
+| `/setup-ftp [proyecto]` | Primera configuración de deploy FTP (instala basic-ftp, genera deploy-ftp.js) |
+| `/deploy-ftp [proyecto]` | Deploy FTP automatizado completo: tests → build → upload → migrate → verify |
+| `/post-deploy [url]` | Verificación post-deploy: HTTP, contenido, seguridad, deploy.php eliminado |
 
 ## Reglas generales
 
