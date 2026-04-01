@@ -1,0 +1,101 @@
+# Workspace: Laragon WWW
+
+Este es el directorio raíz de desarrollo local en Laragon (`c:\laragon\www`). Contiene proyectos web Laravel + React.
+
+## Stack obligatorio en todos los proyectos
+
+- **Backend**: Laravel (última versión estable), instalado siempre desde cero con Composer
+- **Frontend**: React + Inertia.js + Tailwind CSS + GSAP + Framer Motion
+- **Auth**: Laravel Breeze (preset React con SSR — `breeze:install react --ssr`)
+- **Base de datos**: MySQL vía Laragon (host: `127.0.0.1`, puerto: `3306`)
+- **Servidor local**: Laragon (Apache + PHP 8.2+)
+- **Node**: v20+, gestor de paquetes `npm`
+
+## Estructura de cada proyecto Laravel
+
+```
+[proyecto]/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/    ← Controladores resource, thin
+│   │   ├── Requests/       ← Validación en Form Requests, nunca en controllers
+│   │   └── Middleware/
+│   ├── Models/             ← $fillable explícito, relaciones en ambos lados
+│   └── Providers/
+├── database/
+│   ├── migrations/         ← Una migración por cambio, nunca editar existentes en prod
+│   ├── factories/
+│   └── seeders/
+├── resources/js/
+│   ├── Pages/              ← Componentes Inertia (mapeados 1:1 con rutas Laravel)
+│   ├── Components/         ← UI reutilizable
+│   ├── Layouts/            ← AuthenticatedLayout, GuestLayout
+│   └── hooks/              ← Custom hooks (animaciones, scroll, etc.)
+├── routes/
+│   └── web.php             ← Route::resource para CRUD, middleware auth
+└── tests/
+    ├── Feature/            ← Tests HTTP end-to-end
+    └── Unit/               ← Tests de lógica pura
+```
+
+## Convenciones de código
+
+### PHP / Laravel
+- Controladores **thin**: sin lógica de negocio, solo orquestar
+- Validación **siempre** en Form Request classes (`app/Http/Requests/`)
+- Autorización con **Policies** para modelos con datos de usuario
+- Rutas: `Route::resource()` para CRUD, agrupadas con middleware `auth`
+- Modelos: `$fillable` explícito, relaciones definidas en ambos lados
+- No usar `DB::` si Eloquent puede hacerlo
+- Eager loading siempre para evitar N+1: `with('relation')`
+- Paginación en todas las listas: `->paginate(15)`
+
+### React / JavaScript
+- Componentes funcionales con hooks, nunca clases
+- `useForm()` de Inertia para todos los formularios
+- `<Link>` / `router.visit()` para navegación, nunca `<a href>`
+- Tailwind CSS exclusivamente para estilos
+- Animaciones con GSAP (`useGSAP()`) para scroll/timelines y Framer Motion para transiciones React
+- Solo animar `transform` y `opacity` (GPU), nunca `width`/`height`/`top`/`left`
+
+### Base de datos
+- Claves foráneas: `foreignId('x_id')->constrained()->cascadeOnDelete()`
+- Columnas nuevas con `->after('columna')` para mantener orden legible
+- Índices en columnas de búsqueda, filtrado y ordenación
+- Soft deletes en modelos que deben ser recuperables
+
+## Agentes disponibles
+
+| Agente | Cuándo usarlo |
+|---|---|
+| `planner` | Siempre primero — lee el proyecto y planifica |
+| `database` | Migraciones, factories, seeders, optimización de queries |
+| `backend` | Modelos, controladores, rutas, Form Requests, Policies |
+| `frontend` | Páginas React, componentes, animaciones GSAP/Framer Motion |
+| `seo` | Meta tags, sitemap, JSON-LD, robots.txt (verifica SSR primero) |
+| `tester` | Tests PHPUnit/Pest — Feature tests y Unit tests |
+| `reviewer` | Code review antes de commitear o abrir PR |
+| `deployer` | Preparar producción, CI/CD, configuración de servidor |
+
+## Skills disponibles
+
+| Skill | Descripción |
+|---|---|
+| `/new-project [nombre]` | Instala Laravel + Breeze React SSR desde cero |
+| `/plan [feature]` | Planifica una feature leyendo el estado actual |
+| `/feature [nombre]` | Crea rama, planifica e implementa |
+| `/crud [Modelo]` | CRUD completo: migración + modelo + controller + páginas React |
+| `/component [Nombre]` | Crea componente React reutilizable |
+| `/test [scope]` | Ejecuta tests y genera los que falten |
+| `/review` | Code review del diff antes de commitear |
+| `/deploy [entorno]` | Despliega el proyecto al entorno indicado |
+
+## Reglas generales
+
+- **Nunca** saltarse la fase de planificación en features nuevas
+- **Nunca** commitear sin pasar `/review`
+- **Nunca** editar migraciones existentes en producción — crear nuevas
+- **Nunca** poner lógica en controladores — usar Form Requests y Policies
+- **Siempre** SSR activado para crawlability SEO
+- **Siempre** paginar listas — nunca `->get()` en colecciones sin límite
+- **Siempre** eager load relaciones — nunca N+1
