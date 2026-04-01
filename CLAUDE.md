@@ -75,6 +75,8 @@ Este es el directorio raíz de desarrollo local en Laragon (`c:\laragon\www`). C
 | `seo` | Meta tags, sitemap, JSON-LD, robots.txt (verifica SSR primero) |
 | `tester` | Tests PHPUnit/Pest — Feature tests y Unit tests |
 | `reviewer` | Code review antes de commitear o abrir PR |
+| `accessibility` | Auditoría WCAG 2.1 AA: ARIA, contraste, teclado, formularios |
+| `performance` | Bundle size, N+1 queries, Core Web Vitals, caché |
 | `deployer` | Preparar producción, CI/CD, configuración de servidor |
 
 ## Skills disponibles
@@ -88,6 +90,8 @@ Este es el directorio raíz de desarrollo local en Laragon (`c:\laragon\www`). C
 | `/component [Nombre]` | Crea componente React reutilizable |
 | `/test [scope]` | Ejecuta tests y genera los que falten |
 | `/review` | Code review del diff antes de commitear |
+| `/optimize [proyecto]` | Build frontend + cachés Laravel en un solo comando |
+| `/db [consulta]` | Explora MySQL vía MCP: tablas, schema, datos de desarrollo |
 | `/deploy [entorno]` | Despliega el proyecto al entorno indicado |
 
 ## Reglas generales
