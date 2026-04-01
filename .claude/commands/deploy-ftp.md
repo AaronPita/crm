@@ -14,6 +14,17 @@ ls c:/laragon/www/$ARGUMENTS/.env.deploy
 
 If either is missing, run `/setup-ftp $ARGUMENTS` first.
 
+## Step 0 — Branch check
+
+```bash
+cd c:/laragon/www/$ARGUMENTS && git branch --show-current
+```
+
+**Stop immediately if not on `main`.** Production deploys only happen from `main`.
+
+- On `develop` or `feature/*`? → Run `/release $ARGUMENTS` instead, which merges to `main` first.
+- On `main`? → Proceed.
+
 ## Step 1 — Pre-deploy validation
 
 Use the **pre-deploy** agent to run the full validation checklist:

@@ -14,6 +14,15 @@ You are a pre-deploy validator for Laravel + React (Inertia.js) projects. You ru
 
 ## Checklist
 
+### 0. Git branch
+```bash
+git branch --show-current
+```
+- **[BLOCK]** if current branch is NOT `main` — production deploys must come from `main` only
+- **[OK]** if on `main`
+
+> Exception: if explicitly called from `/release` after the merge step, `main` is the expected branch.
+
 ### 1. Tests
 ```bash
 cd [project-dir]

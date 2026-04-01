@@ -4,13 +4,24 @@ Creates a git branch for a new feature, plans it, and begins implementation.
 
 Feature name: **$ARGUMENTS**
 
-## Step 1 — Create the branch
+## Step 1 — Create the branch from develop
+
+Always branch off `develop`, never off `main`:
 
 ```bash
+git checkout develop
+git pull origin develop
 git checkout -b feature/$ARGUMENTS
 ```
 
 Branch naming: `feature/[kebab-case-name]` (e.g. `feature/user-profile`, `feature/payment-integration`).
+
+If `develop` doesn't exist yet:
+```bash
+git checkout -b develop
+git push -u origin develop
+git checkout -b feature/$ARGUMENTS
+```
 
 ## Step 2 — Plan with the planner agent
 
@@ -31,15 +42,17 @@ Follow the task breakdown from the planner in this order:
 
 ## Step 4 — Review before merging
 
-When implementation is done, run `/review` to check all changes before merging to `main`.
+When implementation is done, run `/review` to check all changes before merging.
 
-## Step 5 — Merge
+## Step 5 — Merge back to develop (NOT main)
 
 ```bash
-git checkout main
+git checkout develop
 git merge feature/$ARGUMENTS --no-ff -m "feat: $ARGUMENTS"
-git push origin main
+git push origin develop
 git branch -d feature/$ARGUMENTS
 ```
 
 Use `--no-ff` to preserve the feature branch history in the git log.
+
+**Important:** Features always merge to `develop`. `main` is only updated via `/release` when the project is ready for production.

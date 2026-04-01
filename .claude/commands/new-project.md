@@ -50,6 +50,23 @@ Confirm:
 - [ ] `bootstrap/ssr/ssr.jsx` exists
 - [ ] Default migrations ran (users, sessions, cache, jobs tables)
 
+## Step 4.5 — Set up Git branching strategy
+
+```bash
+cd c:/laragon/www/$ARGUMENTS
+git init
+git add .
+git commit -m "Initial commit — Laravel + Breeze React SSR"
+git branch -M main
+git checkout -b develop
+```
+
+From this point all development happens on `develop`. `main` is production-only.
+
+Confirm:
+- [ ] `main` branch exists (production)
+- [ ] Currently on `develop` branch (all work goes here)
+
 ## Step 5 — Coordinate agents
 
 Based on the planner's task breakdown, work through tasks in this order:

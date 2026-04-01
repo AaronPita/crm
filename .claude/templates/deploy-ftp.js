@@ -144,6 +144,14 @@ async function main() {
         }
     }
 
+    // 0 — Branch check
+    const currentBranch = execSync('git branch --show-current', { encoding: 'utf-8' }).trim();
+    if (currentBranch !== 'main') {
+        console.error(`\n❌  Deploy blocked: you are on branch "${currentBranch}".\n    Production deploys must come from "main".\n    Run /release first to merge develop → main.\n`);
+        process.exit(1);
+    }
+    console.log(`  ✓ Branch: ${currentBranch}`);
+
     const TOTAL = 6;
 
     // 1 — Tests
