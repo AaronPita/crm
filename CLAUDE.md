@@ -7,6 +7,7 @@ Este es el directorio raíz de desarrollo local en Laragon (`c:\laragon\www`). C
 - **Backend**: Laravel (última versión estable), instalado siempre desde cero con Composer
 - **Frontend**: React + Inertia.js + Tailwind CSS + GSAP + Framer Motion
 - **Auth**: Laravel Breeze (preset React con SSR — `breeze:install react --ssr`)
+- **Analytics**: tracker propio de visitas (stevebauman/location + Recharts) — se instala en TODOS los proyectos via `/setup-analytics`
 - **Base de datos**: MySQL vía Laragon (host: `127.0.0.1`, puerto: `3306`)
 - **Servidor local**: Laragon (Apache + PHP 8.2+)
 - **Node**: v20+, gestor de paquetes `npm`
@@ -93,6 +94,7 @@ Este es el directorio raíz de desarrollo local en Laragon (`c:\laragon\www`). C
 | `/review` | Code review del diff antes de commitear |
 | `/optimize [proyecto]` | Build frontend + cachés Laravel en un solo comando |
 | `/db [consulta]` | Explora MySQL vía MCP: tablas, schema, datos de desarrollo |
+| `/setup-analytics [proyecto]` | Instala el sistema de analítica de visitas (tracker propio, sin cookies) |
 | `/setup-ftp [proyecto]` | Primera configuración de deploy FTP (instala basic-ftp, genera deploy-ftp.js) |
 | `/deploy-ftp [proyecto]` | Deploy FTP automatizado completo (solo desde `main`) |
 | `/release [proyecto]` | Merge develop→main + deploy FTP + verificación |

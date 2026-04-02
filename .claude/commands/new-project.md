@@ -67,6 +67,15 @@ Confirm:
 - [ ] `main` branch exists (production)
 - [ ] Currently on `develop` branch (all work goes here)
 
+## Step 4.6 — Install analytics system (always)
+
+Run `/setup-analytics $ARGUMENTS` to install the visits tracking system.
+
+This is part of the standard stack and must be installed in every project:
+- Tracker propio (no Google Analytics, no cookies, GDPR-friendly)
+- 5 secciones: KPIs, Tendencia, Páginas, Origen de tráfico, Dispositivos
+- Disponible en `/admin/analytics` dentro del área autenticada
+
 ## Step 5 — Coordinate agents
 
 Based on the planner's task breakdown, work through tasks in this order:
