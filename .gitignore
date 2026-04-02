@@ -1,0 +1,7 @@
+# Ignore all Laravel projects — each has its own repo
+portfolio/
+test/
+
+# OS
+.DS_Store
+Thumbs.db
