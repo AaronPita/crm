@@ -77,6 +77,7 @@ Este es el directorio raíz de desarrollo local en Laragon (`c:\laragon\www`). C
 | `tester` | Tests PHPUnit/Pest — Feature tests y Unit tests |
 | `reviewer` | Code review antes de commitear o abrir PR |
 | `accessibility` | Auditoría WCAG 2.1 AA: ARIA, contraste, teclado, formularios |
+| `3d-animator` | Animaciones 3D: Three.js, R3F, WebGL/GLSL shaders, hero sections, scroll experiences, product showcases |
 | `performance` | Bundle size, N+1 queries, Core Web Vitals, caché |
 | `pre-deploy` | Validación pre-deploy: tests, build, APP_DEBUG, secretos, console.logs |
 | `deployer` | Preparar producción, CI/CD, VPS, Forge, FTP automatizado |
