@@ -67,17 +67,36 @@ Este es el directorio raíz de desarrollo local en Laragon (`c:\laragon\www`). C
 
 ## Agentes disponibles
 
+### Core
 | Agente | Cuándo usarlo |
 |---|---|
 | `planner` | Siempre primero — lee el proyecto y planifica |
-| `database` | Migraciones, factories, seeders, optimización de queries |
-| `backend` | Modelos, controladores, rutas, Form Requests, Policies |
-| `frontend` | Páginas React, componentes, animaciones GSAP/Framer Motion |
-| `seo` | Meta tags, sitemap, JSON-LD, robots.txt (verifica SSR primero) |
-| `tester` | Tests PHPUnit/Pest — Feature tests y Unit tests |
 | `reviewer` | Code review antes de commitear o abrir PR |
+| `security` | Auditoría OWASP: SQL injection, XSS, CSRF, validación, Policies, secretos, headers |
+
+### Backend
+| Agente | Cuándo usarlo |
+|---|---|
+| `database` | Migraciones, factories, seeders, optimización de queries, zero-downtime |
+| `backend` | Modelos, controladores, rutas, Form Requests, Policies |
+| `tester` | Tests PHPUnit/Pest — Feature tests y Unit tests |
+| `migration-safety` | Garantiza rollbacks seguros, zero-downtime deployments, backups schema |
+
+### Frontend
+| Agente | Cuándo usarlo |
+|---|---|
+| `frontend` | Páginas React, componentes, animaciones GSAP/Framer Motion |
+| `frontend-tester` | Unit/integration tests React: Vitest, Testing Library, coverage |
 | `accessibility` | Auditoría WCAG 2.1 AA: ARIA, contraste, teclado, formularios |
-| `3d-animator` | Animaciones 3D: Three.js, R3F, WebGL/GLSL shaders, hero sections, scroll experiences, product showcases |
+| `3d-animator` | Animaciones 3D: Three.js, R3F, WebGL/GLSL shaders, hero sections, scroll experiences |
+| `ui-polish` | Micro-interacciones, loading skeletons, hover/focus states, toasts, empty states, error boundaries con UI, shimmer effects, transiciones entre estados |
+| `design-system` | Tailwind config: escalas de color, tipografía, spacing, componentes base reutilizables y consistencia visual entre proyectos |
+
+### DevOps & Quality
+| Agente | Cuándo usarlo |
+|---|---|
+| `api-contracts` | Sincroniza tipos TypeScript con Form Requests/Models, genera OpenAPI specs |
+| `seo` | Meta tags, sitemap, JSON-LD, robots.txt (verifica SSR primero) |
 | `performance` | Bundle size, N+1 queries, Core Web Vitals, caché |
 | `pre-deploy` | Validación pre-deploy: tests, build, APP_DEBUG, secretos, console.logs |
 | `deployer` | Preparar producción, CI/CD, VPS, Forge, FTP automatizado |
@@ -91,14 +110,17 @@ Este es el directorio raíz de desarrollo local en Laragon (`c:\laragon\www`). C
 | `/feature [nombre]` | Crea rama, planifica e implementa |
 | `/crud [Modelo]` | CRUD completo: migración + modelo + controller + páginas React |
 | `/component [Nombre]` | Crea componente React reutilizable |
-| `/test [scope]` | Ejecuta tests y genera los que falten |
-| `/review` | Code review del diff antes de commitear |
+| `/test [scope]` | Ejecuta tests PHPUnit/Pest y genera los que falten |
+| `/frontend-test [scope]` | Ejecuta tests React (Vitest/Testing Library) |
+| `/review` | Code review + auditoría de código antes de mergear |
+| `/security [scope]` | Auditoría OWASP: validación, SQL injection, XSS, CSRF, Policies, secretos |
+| `/migration-safety` | Valida rollbacks seguros, zero-downtime, backups antes de deploy |
 | `/optimize [proyecto]` | Build frontend + cachés Laravel en un solo comando |
 | `/db [consulta]` | Explora MySQL vía MCP: tablas, schema, datos de desarrollo |
 | `/setup-analytics [proyecto]` | Instala el sistema de analítica de visitas (tracker propio, sin cookies) |
 | `/setup-ftp [proyecto]` | Primera configuración de deploy FTP (instala basic-ftp, genera deploy-ftp.js) |
 | `/deploy-ftp [proyecto]` | Deploy FTP automatizado completo (solo desde `main`) |
-| `/release [proyecto]` | Merge develop→main + deploy FTP + verificación |
+| `/release [proyecto]` | Merge develop→main + validación .env + backup BD + deploy FTP + verificación |
 | `/post-deploy [url]` | Verificación post-deploy: HTTP, contenido, seguridad, deploy.php eliminado |
 
 ## Estrategia de ramas (Git Flow simplificado)
@@ -126,11 +148,34 @@ main        ← producción — solo se actualiza via /release
 
 ```
 /feature nueva-funcionalidad    → crea feature/nueva-funcionalidad desde develop
+  ↓ (si hay nueva UI con componentes base o cambios de tokens)
+design-system                   → definir/verificar tokens Tailwind antes de picar UI
   ... desarrollo ...
-/review                         → code review antes de mergear
-git merge → develop             → integrar feature
-/release mi-proyecto            → develop → main → FTP deploy → /post-deploy
+  ↓ (si la feature tiene UI nueva o componentes visuales)
+ui-polish                       → micro-interacciones, estados, skeletons, transiciones
+/review                         → code review + auditoría de código
+  ↓ (si es backend o seguridad sensible)
+/security                       → auditoría OWASP, validación, Policies
+  ↓ (si hay cambios)
+/test                           → tests PHPUnit/Pest DEBEN pasar (gate obligatorio)
+/frontend-test                  → tests React (Vitest/Testing Library) — si aplica
+  ↓ (si hay migraciones)
+/migration-safety               → valida rollbacks, zero-downtime, backups
+  ↓
+git merge → develop             → integrar feature solo si TODAS las validaciones pasan
+/release mi-proyecto            → develop → main → validar .env → backup BD → FTP deploy → /post-deploy
 ```
+
+**Checkpoints obligatorios**:
+✓ `design-system` — si introduce componentes nuevos o cambia tokens Tailwind
+✓ `ui-polish` — si la feature tiene UI nueva (antes de `/review`)
+✓ `/review` — code quality y lógica
+✓ `/security` — si modifica validación, autorización o maneja datos sensibles
+✓ `/test` — tests DEBEN estar en verde antes de mergear
+✓ `/migration-safety` — si hay migraciones
+✓ Pre-release `.env` validation — nuevas variables != `.env.example`
+✓ Pre-deploy database backup — mysqldump con timestamp
+✓ `/post-deploy` — verificación funcional en producción
 
 ## Reglas generales
 
@@ -142,3 +187,35 @@ git merge → develop             → integrar feature
 - **Siempre** SSR activado para crawlability SEO
 - **Siempre** paginar listas — nunca `->get()` en colecciones sin límite
 - **Siempre** eager load relaciones — nunca N+1
+
+## Puertas de Calidad (Quality Gates)
+
+Antes de cada etapa del workflow, estas validaciones son **obligatorias**:
+
+### Antes de mergear a `develop`
+- ✓ `design-system` revisó tokens si hay componentes nuevos o cambios en `tailwind.config.js`
+- ✓ `ui-polish` aplicado si hay UI nueva (estados, skeletons, transiciones)
+- ✓ `/review` pasó (code quality, best practices)
+- ✓ `/security` pasó (si toca validación, autorización o datos sensibles)
+- ✓ `/test` pasó (tests DEBEN estar en verde — 100% requisito)
+- ✓ `/frontend-test` pasó (si hay cambios React)
+- ✓ No hay merge conflicts sin resolver
+
+### Antes de `/release`
+- ✓ Rama `develop` está en verde (todos los tests pasan)
+- ✓ `.env.example` está actualizado con nuevas variables
+- ✓ `.env.production` no contiene secretos, credenciales o claves API
+- ✓ Changelog será generado automáticamente con commits develop..main
+- ✓ El proyecto compiló sin errores (`npm run build`)
+
+### Antes de deploy FTP
+- ✓ Backup de base de datos (mysqldump con timestamp)
+- ✓ `.env` de producción verificado (variables completas, sin secretos)
+- ✓ Build frontend optimizado (Vite production)
+- ✓ Cache Laravel limpio (`artisan cache:clear`)
+
+### Después de deploy (Post-deploy)
+- ✓ `/post-deploy` reporte OK (HTTP status, contenido, seguridad)
+- ✓ `deploy.php` verificado eliminado (si aplica)
+- ✓ Monitoreo de errores durante 5 minutos
+- ✓ Funcionalidad crítica probada en producción
