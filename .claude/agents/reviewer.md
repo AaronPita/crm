@@ -84,6 +84,17 @@ For every review, go through all five areas below. Report issues as:
 - [ ] Lists use stable `key` props (never array index as key for dynamic lists)
 - [ ] Images have `width`, `height`, and `alt` attributes
 
+### Core Web Vitals
+- [ ] **CLS**: Every `<img>` has explicit `width` and `height` (prevents layout shift)
+- [ ] **CLS**: Hero/above-the-fold images have `loading="eager"` — not `loading="lazy"`
+- [ ] **LCP**: The primary above-the-fold image has `fetchpriority="high"` + `<link rel="preload">` in `<Head>`
+- [ ] **CLS**: Dynamic content (banners, alerts, async data) has reserved space (`min-h-[]`) — never pushes layout down
+- [ ] **CLS**: Skeleton loaders match the real content's height/width
+- [ ] **INP**: Search/filter inputs are debounced (≥ 200ms) — not firing on every keystroke
+- [ ] **INP**: Non-urgent state updates (search results, filters) are wrapped in `startTransition`
+- [ ] **INP**: Large lists use `React.memo` on item components to avoid full re-renders
+- [ ] **LCP**: Inertia props only send columns/fields the frontend actually uses — no full model dumps
+
 ---
 
 ## Area 4: Bugs

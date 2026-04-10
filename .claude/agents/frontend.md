@@ -195,6 +195,111 @@ import { AnimatePresence, motion } from 'framer-motion';
 
 ---
 
+## Core Web Vitals
+
+Targets: **LCP < 2.5s · CLS < 0.1 · INP < 200ms**. Apply these rules in every component, not only when doing a performance audit.
+
+### LCP — Largest Contentful Paint
+
+The hero image or heading is almost always the LCP element. Optimize it explicitly:
+
+```jsx
+// Hero image — never lazy-load the LCP element
+<img
+    src="/images/hero.webp"
+    width={1200}
+    height={600}
+    alt="Hero"
+    loading="eager"
+    fetchpriority="high"
+/>
+
+// Preload in <Head> so the browser fetches it in parallel with JS
+import { Head } from '@inertiajs/react';
+
+<Head>
+    <link rel="preload" as="image" href="/images/hero.webp" />
+</Head>
+```
+
+- Only the **above-the-fold primary image** gets `fetchpriority="high"` — don't apply it to multiple images.
+- Every other image below the fold gets `loading="lazy"` + `decoding="async"`.
+
+### CLS — Cumulative Layout Shift
+
+Layout shifts happen when content moves after initial render. Prevent them:
+
+```jsx
+// Always set explicit width + height on every <img> — even when using Tailwind sizing
+<img src="/photo.webp" width={800} height={600} alt="..." className="w-full h-auto" />
+
+// Reserve space for async content — never inject without a placeholder
+// Bad: content pushes page down on load
+{banner && <Banner />}
+
+// Good: space reserved, no shift
+<div className="min-h-[64px]">
+    {banner && <Banner />}
+</div>
+
+// Skeletons must match the final content dimensions exactly
+function SkeletonCard() {
+    return (
+        // Same height as the real Card component
+        <div className="h-[120px] animate-pulse bg-gray-100 rounded-xl" />
+    );
+}
+```
+
+- Use `aspect-ratio` Tailwind classes (`aspect-video`, `aspect-square`) when exact pixel dimensions aren't known.
+- Never insert content above existing content without `position: fixed/absolute` or pre-reserved space.
+- Font loading: use `font-display: swap` in CSS to avoid invisible text during font load.
+
+### INP — Interaction to Next Paint
+
+Slow interactions happen when JS blocks the main thread. Defer non-urgent work:
+
+```jsx
+import { startTransition, useMemo, useCallback, memo } from 'react';
+
+// Wrap non-urgent state updates (search, filter, sort)
+const handleSearch = (value) => {
+    startTransition(() => {
+        setResults(filter(data, value));
+    });
+};
+
+// Debounce search inputs — never fire on every keystroke
+import { useState, useCallback } from 'react';
+import { useDebouncedCallback } from 'use-debounce'; // or implement manually
+
+const handleInput = useDebouncedCallback((value) => {
+    startTransition(() => setQuery(value));
+}, 200);
+
+// Memoize expensive list renders
+const MemoCard = memo(Card);
+
+// Memoize derived data
+const filtered = useMemo(() => items.filter(filterFn), [items, filterFn]);
+
+// Stable callbacks in lists
+const handleClick = useCallback((id) => { ... }, []);
+```
+
+### CWV checklist per component
+
+Before handing off any page or component:
+- [ ] Every `<img>` has `width`, `height`, and `alt`
+- [ ] Hero/LCP image has `fetchpriority="high"` and `loading="eager"`
+- [ ] All images below the fold have `loading="lazy"` and `decoding="async"`
+- [ ] No content injected above the fold without reserved space
+- [ ] Skeleton dimensions match real content
+- [ ] Search/filter inputs are debounced
+- [ ] Heavy list renders use `React.memo` + `useMemo`
+
+---
+
 ## Rules
 
 ### Components

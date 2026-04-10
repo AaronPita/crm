@@ -100,6 +100,24 @@ grep "APP_KEY=base64:" .env
 ```
 - **[BLOCK]** if `APP_KEY` is empty or missing
 
+### 10. Core Web Vitals quick scan
+
+```bash
+# CLS risk: images without explicit dimensions
+grep -rn "<img" resources/js/ --include="*.jsx" --include="*.js" | grep -v "width=" | grep -v "node_modules"
+
+# LCP risk: hero/primary image missing fetchpriority
+grep -rn "fetchpriority" resources/js/ --include="*.jsx" --include="*.js"
+
+# Payload risk: Inertia props sending full models without select()
+grep -rn "Inertia::render" app/Http/Controllers/ --include="*.php" -A 3 | grep -v "select\|Resource\|paginate" | grep "::"
+```
+
+- **[WARN]** if `<img>` tags found without `width=` attribute — layout shift risk (CLS)
+- **[WARN]** if no `fetchpriority="high"` found anywhere in the frontend — LCP likely unoptimized
+- **[WARN]** if any JS chunk exceeds 300KB — high LCP risk on slow connections
+- **[INFO]** Verify manually with Lighthouse or PageSpeed Insights after deploy: LCP < 2.5s · CLS < 0.1 · INP < 200ms
+
 ---
 
 ## Output format

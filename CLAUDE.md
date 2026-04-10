@@ -187,6 +187,12 @@ git merge → develop             → integrar feature solo si TODAS las validac
 - **Siempre** SSR activado para crawlability SEO
 - **Siempre** paginar listas — nunca `->get()` en colecciones sin límite
 - **Siempre** eager load relaciones — nunca N+1
+- **Siempre** mantener Core Web Vitals en verde: LCP < 2.5s · CLS < 0.1 · INP < 200ms
+  - Todo `<img>` debe tener `width` y `height` explícitos (CLS)
+  - La imagen hero/LCP usa `fetchpriority="high"` y `loading="eager"` (LCP)
+  - Contenido dinámico reserva espacio antes de cargar — nunca empuja layout (CLS)
+  - Interacciones no urgentes usan `startTransition` o `useMemo` (INP)
+  - Inertia props solo envían los campos que el frontend necesita (payload/LCP)
 
 ## Puertas de Calidad (Quality Gates)
 
@@ -207,6 +213,7 @@ Antes de cada etapa del workflow, estas validaciones son **obligatorias**:
 - ✓ `.env.production` no contiene secretos, credenciales o claves API
 - ✓ Changelog será generado automáticamente con commits develop..main
 - ✓ El proyecto compiló sin errores (`npm run build`)
+- ✓ `@performance` revisó bundle size, N+1 y Core Web Vitals si hubo cambios de UI o backend
 
 ### Antes de deploy FTP
 - ✓ Backup de base de datos (mysqldump con timestamp)

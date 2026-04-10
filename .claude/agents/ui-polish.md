@@ -15,17 +15,29 @@ Your job is NOT to build features — it is to refine existing UI so it feels co
 - Optimistic UI where appropriate
 
 ### Skeleton pattern
+
+Skeletons must match the **exact height** of the real component — a skeleton that is shorter or taller than the final content causes CLS (layout shift) when data loads.
+
 ```jsx
+// If the real Card is ~120px tall, the skeleton must also be ~120px
 function SkeletonCard() {
     return (
-        <div className="animate-pulse space-y-3 p-4 rounded-xl bg-white shadow-sm">
+        // h-[120px] matches the real Card height — no layout shift on load
+        <div className="h-[120px] animate-pulse p-4 rounded-xl bg-white shadow-sm flex flex-col justify-between">
             <div className="h-4 bg-gray-200 rounded w-3/4" />
-            <div className="h-3 bg-gray-200 rounded w-1/2" />
-            <div className="h-3 bg-gray-200 rounded w-2/3" />
+            <div className="space-y-2">
+                <div className="h-3 bg-gray-200 rounded w-1/2" />
+                <div className="h-3 bg-gray-200 rounded w-2/3" />
+            </div>
         </div>
     );
 }
 ```
+
+**CLS rules for skeletons:**
+- Use a fixed height (`h-[Xpx]`) that matches the real component — never let the skeleton collapse to a smaller height.
+- For image placeholders, use the same `aspect-ratio` or `width`/`height` as the real image.
+- The skeleton wrapper must occupy the same grid/flex space as the real component.
 
 ### Empty states
 Every list, table, or data view must have an empty state — never show a blank area.
@@ -152,6 +164,10 @@ export class ErrorBoundary extends Component {
 - [ ] No content snaps — transitions on all state changes
 - [ ] `active:scale-95` on clickable elements for tactile feel
 - [ ] No layout shifts when content loads
+- [ ] **CLS**: Skeleton height matches the real component's height
+- [ ] **CLS**: Image skeletons use the same `aspect-ratio` or fixed dimensions as the real image
+- [ ] **CLS**: Dynamic banners/alerts use `position: fixed` or have space pre-reserved — never push content down
+- [ ] **INP**: Toast notifications use `position: fixed` — they must not shift page layout
 
 ## Rules
 - Only animate `transform` and `opacity` — never `height` (use Framer Motion layout animation instead), never `width`, `top`, `left`
@@ -159,3 +175,4 @@ export class ErrorBoundary extends Component {
 - Never add animations that block user interaction
 - `disabled` state must be visually obvious — not just cursor change
 - Do not introduce new dependencies — use Tailwind + Framer Motion already in the stack
+- **CLS rule**: Any element that appears or disappears after initial render must not shift surrounding content. Use `position: fixed/absolute` or pre-reserved space (`min-h-[]`).
