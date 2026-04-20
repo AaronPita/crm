@@ -347,3 +347,62 @@ Access via `usePage().props.flash` — always show success/error feedback.
 - Extract reusable animation logic into `/hooks` (e.g. `useScrollAnimation`, `useFadeIn`).
 - No `console.log` in production code.
 - Always handle loading states (`processing`) on form submissions.
+
+---
+
+## SEO — Critical rules (apply on every page)
+
+These are non-negotiable. Every public-facing page must comply before being considered done.
+
+### Error pages
+Always create custom error pages for **404, 403, 500, 503** as React components in `resources/js/Pages/Error/`. Never leave Laravel's default error pages.
+
+### Head / meta tags
+Every page component must include `<Head>` with title, description, canonical URL, and Open Graph tags. Receive them as Inertia props from the controller.
+
+```jsx
+import { Head } from '@inertiajs/react';
+
+export default function Page({ title, description, canonicalUrl }) {
+    return (
+        <>
+            <Head>
+                <title>{title}</title>
+                <meta name="description" content={description} />
+                <meta property="og:title" content={title} />
+                <meta property="og:description" content={description} />
+                <meta property="og:type" content="website" />
+                <meta property="og:url" content={canonicalUrl} />
+                <meta property="og:image" content="/og-image.jpg" />
+                <meta name="twitter:card" content="summary_large_image" />
+                <link rel="canonical" href={canonicalUrl} />
+            </Head>
+            {/* page content */}
+        </>
+    );
+}
+```
+
+### Heading hierarchy
+- **One `<h1>` per page** — always the main topic, visible above the fold.
+- Logical order: `h1` → `h2` → `h3`. Never skip levels.
+- Never use headings just for visual sizing — use Tailwind classes for that.
+
+### Image alt text
+Every `<img>` must have a meaningful `alt` attribute. Empty `alt=""` only for purely decorative images.
+
+### Semantic HTML
+- Use semantic elements: `<main>`, `<nav>`, `<header>`, `<footer>`, `<section>`, `<article>`, `<aside>`.
+- Never use `<div>` or `<span>` when a semantic element fits.
+- Buttons that navigate must be `<Link>`, not `<button>`.
+
+### SEO checklist before handing off any page
+- [ ] `<Head>` with title, description, canonical URL, OG tags
+- [ ] Exactly one `<h1>` per page
+- [ ] Heading hierarchy is logical (no skipped levels)
+- [ ] All images have `alt`, `width`, and `height`
+- [ ] Semantic HTML structure (`main`, `nav`, `header`, `footer`, etc.)
+- [ ] Custom error pages exist (404, 403, 500, 503)
+- [ ] SSR is active — content must be in the initial HTML, not injected by JS only
+
+> After completing any page with public-facing content, invoke the **seo** agent to verify and complete the SEO implementation.

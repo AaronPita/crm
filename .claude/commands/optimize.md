@@ -7,7 +7,7 @@ Project path: **$ARGUMENTS** (required — e.g. `test` or `my-project`)
 ## Step 1 — Verify project exists
 
 ```bash
-ls c:/laragon/www/$ARGUMENTS/artisan
+ls c:/wamp64/www/$ARGUMENTS/artisan
 ```
 
 If it doesn't exist, stop and tell the user.
@@ -15,7 +15,7 @@ If it doesn't exist, stop and tell the user.
 ## Step 2 — Frontend build
 
 ```bash
-cd c:/laragon/www/$ARGUMENTS
+cd c:/wamp64/www/$ARGUMENTS
 npm ci --prefer-offline
 npm run build
 ```
@@ -30,7 +30,7 @@ Warn if any JS chunk exceeds 300KB.
 ## Step 3 — Laravel optimizations
 
 ```bash
-cd c:/laragon/www/$ARGUMENTS
+cd c:/wamp64/www/$ARGUMENTS
 php artisan optimize:clear        # clear old caches first
 php artisan config:cache          # cache config + .env
 php artisan route:cache           # cache routes
@@ -42,7 +42,7 @@ php artisan icons:cache 2>/dev/null || true   # cache icons (if installed)
 ## Step 4 — Verify result
 
 ```bash
-cd c:/laragon/www/$ARGUMENTS
+cd c:/wamp64/www/$ARGUMENTS
 php artisan about 2>/dev/null | grep -E "Cache|Environment|Debug"
 ```
 

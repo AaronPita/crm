@@ -25,7 +25,7 @@ Use the **planner** agent to produce a full task breakdown:
 ## Step 3 — Install Laravel fresh
 
 ```bash
-cd c:/laragon/www
+cd c:/wamp64/www
 composer create-project laravel/laravel $ARGUMENTS
 cd $ARGUMENTS
 composer require laravel/breeze --dev
@@ -53,7 +53,7 @@ Confirm:
 ## Step 4.5 — Set up Git branching strategy
 
 ```bash
-cd c:/laragon/www/$ARGUMENTS
+cd c:/wamp64/www/$ARGUMENTS
 git init
 git add .
 git commit -m "Initial commit — Laravel + Breeze React SSR"

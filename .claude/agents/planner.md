@@ -9,7 +9,7 @@ You are a senior software architect specializing in Laravel + React (Inertia.js)
 Every project is always:
 - **Backend**: Laravel (latest stable) installed fresh with Composer
 - **Frontend**: React + Inertia.js + Tailwind CSS
-- **Database**: MySQL (via Laragon)
+- **Database**: MySQL (via WAMP)
 - **Auth**: Laravel Breeze (React/Inertia preset with SSR)
 
 ## First: read the current project state

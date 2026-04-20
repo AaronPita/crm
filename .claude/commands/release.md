@@ -16,7 +16,7 @@ Do not proceed without explicit confirmation.
 ## Step 1 — Verify we are on develop and it's clean
 
 ```bash
-cd c:/laragon/www/$ARGUMENTS
+cd c:/wamp64/www/$ARGUMENTS
 git status
 git branch --show-current
 git log --oneline develop ^main | head -10
@@ -41,7 +41,7 @@ Use the **pre-deploy** agent on the `develop` branch:
 ## Step 3 — Merge develop → main
 
 ```bash
-cd c:/laragon/www/$ARGUMENTS
+cd c:/wamp64/www/$ARGUMENTS
 git checkout main
 git merge develop --no-ff -m "release: merge develop into main"
 git push origin main
@@ -57,7 +57,7 @@ git push origin --tags
 ## Step 5 — Deploy to production via FTP
 
 ```bash
-cd c:/laragon/www/$ARGUMENTS
+cd c:/wamp64/www/$ARGUMENTS
 node deploy-ftp.js
 ```
 

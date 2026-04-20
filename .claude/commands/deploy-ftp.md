@@ -8,8 +8,8 @@ Project: **$ARGUMENTS**
 
 Before starting, verify:
 ```bash
-ls c:/laragon/www/$ARGUMENTS/deploy-ftp.js
-ls c:/laragon/www/$ARGUMENTS/.env.deploy
+ls c:/wamp64/www/$ARGUMENTS/deploy-ftp.js
+ls c:/wamp64/www/$ARGUMENTS/.env.deploy
 ```
 
 If either is missing, run `/setup-ftp $ARGUMENTS` first.
@@ -17,7 +17,7 @@ If either is missing, run `/setup-ftp $ARGUMENTS` first.
 ## Step 0 — Branch check
 
 ```bash
-cd c:/laragon/www/$ARGUMENTS && git branch --show-current
+cd c:/wamp64/www/$ARGUMENTS && git branch --show-current
 ```
 
 **Stop immediately if not on `main`.** Production deploys only happen from `main`.
@@ -39,7 +39,7 @@ Use the **pre-deploy** agent to run the full validation checklist:
 ## Step 2 — Run automated deploy
 
 ```bash
-cd c:/laragon/www/$ARGUMENTS
+cd c:/wamp64/www/$ARGUMENTS
 node deploy-ftp.js
 ```
 

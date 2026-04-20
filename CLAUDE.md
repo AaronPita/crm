@@ -1,6 +1,6 @@
-# Workspace: Laragon WWW
+# Workspace: WAMP WWW
 
-Este es el directorio raíz de desarrollo local en Laragon (`c:\laragon\www`). Contiene proyectos web Laravel + React.
+Este es el directorio raíz de desarrollo local en WAMP (`c:\wamp64\www`). Contiene proyectos web Laravel + React.
 
 ## Stack obligatorio en todos los proyectos
 
@@ -8,8 +8,8 @@ Este es el directorio raíz de desarrollo local en Laragon (`c:\laragon\www`). C
 - **Frontend**: React + Inertia.js + Tailwind CSS + GSAP + Framer Motion
 - **Auth**: Laravel Breeze (preset React con SSR — `breeze:install react --ssr`)
 - **Analytics**: tracker propio de visitas (stevebauman/location + Recharts) — se instala en TODOS los proyectos via `/setup-analytics`
-- **Base de datos**: MySQL vía Laragon (host: `127.0.0.1`, puerto: `3306`)
-- **Servidor local**: Laragon (Apache + PHP 8.2+)
+- **Base de datos**: MySQL vía WAMP (host: `127.0.0.1`, puerto: `3306`)
+- **Servidor local**: WAMP (Apache + PHP 8.2+)
 - **Node**: v20+, gestor de paquetes `npm`
 
 ## Estructura de cada proyecto Laravel

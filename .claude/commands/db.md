@@ -1,6 +1,6 @@
 # Database Explorer
 
-Queries and explores MySQL databases via the MCP server connected to Laragon.
+Queries and explores MySQL databases via the MCP server connected to WAMP.
 
 Query or task: **$ARGUMENTS**
 
@@ -69,6 +69,6 @@ ORDER BY DATA_LENGTH DESC;
 - **"indexes [table]"** → show all indexes on a table
 
 ## Notes
-- The MCP server connects to Laragon's MySQL (`127.0.0.1:3306`, `root`, no password).
+- The MCP server connects to WAMP's MySQL (`127.0.0.1:3306`, `root`, no password).
 - For production databases, never query via this MCP — use SSH tunnel only.
 - This is a read-exploration tool — for schema changes use the **database** agent and migrations.

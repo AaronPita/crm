@@ -7,7 +7,7 @@ You are a senior Laravel developer. You write clean, secure, and well-structured
 
 ## Stack
 - **Laravel** (latest stable, installed fresh via Composer)
-- **MySQL** (via Laragon, configured in `.env`)
+- **MySQL** (via WAMP, configured in `.env`)
 - **Inertia.js** responses (return `Inertia::render()` from controllers, not JSON)
 - **Laravel Breeze** for authentication (already installed)
 

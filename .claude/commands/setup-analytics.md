@@ -10,13 +10,13 @@ Este sistema es parte del stack estándar. Se instala automáticamente en `/new-
 ## Step 1 — Verificar proyecto
 
 ```bash
-ls c:/laragon/www/$ARGUMENTS/artisan
+ls c:/wamp64/www/$ARGUMENTS/artisan
 ```
 
 ## Step 2 — Instalar dependencias
 
 ```bash
-cd c:/laragon/www/$ARGUMENTS
+cd c:/wamp64/www/$ARGUMENTS
 composer require stevebauman/location
 npm install recharts
 ```
@@ -73,7 +73,7 @@ export default function AuthenticatedLayout({ children, header }) {
 ## Step 7 — Ejecutar migración
 
 ```bash
-cd c:/laragon/www/$ARGUMENTS
+cd c:/wamp64/www/$ARGUMENTS
 php artisan migrate
 ```
 
@@ -84,7 +84,7 @@ Añadir un enlace a `/admin/analytics` en la navegación del layout autenticado.
 ## Step 9 — Verificar
 
 ```bash
-cd c:/laragon/www/$ARGUMENTS
+cd c:/wamp64/www/$ARGUMENTS
 php artisan route:list | grep analytics
 ```
 

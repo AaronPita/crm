@@ -7,8 +7,8 @@ Project: **$ARGUMENTS**
 ## Step 1 — Verify project exists
 
 ```bash
-ls c:/laragon/www/$ARGUMENTS/artisan
-ls c:/laragon/www/$ARGUMENTS/package.json
+ls c:/wamp64/www/$ARGUMENTS/artisan
+ls c:/wamp64/www/$ARGUMENTS/package.json
 ```
 
 Stop if the project doesn't exist.
@@ -16,14 +16,14 @@ Stop if the project doesn't exist.
 ## Step 2 — Install basic-ftp
 
 ```bash
-cd c:/laragon/www/$ARGUMENTS
+cd c:/wamp64/www/$ARGUMENTS
 npm install basic-ftp --save-dev
 ```
 
 ## Step 3 — Add .env.deploy to .gitignore
 
 ```bash
-cd c:/laragon/www/$ARGUMENTS
+cd c:/wamp64/www/$ARGUMENTS
 grep -q "\.env\.deploy$" .gitignore || echo -e "\n# FTP deploy credentials\n.env.deploy" >> .gitignore
 ```
 
@@ -34,7 +34,7 @@ grep "\.env\.deploy" .gitignore
 
 ## Step 4 — Create .env.deploy.example
 
-Create `c:/laragon/www/$ARGUMENTS/.env.deploy.example` with this content:
+Create `c:/wamp64/www/$ARGUMENTS/.env.deploy.example` with this content:
 ```
 # FTP Deploy Configuration
 # Copy this file to .env.deploy and fill in your credentials
@@ -53,7 +53,7 @@ DEPLOY_TOKEN=genera_un_token_secreto_largo_aqui
 
 ## Step 5 — Generate deploy-ftp.js
 
-Create `c:/laragon/www/$ARGUMENTS/deploy-ftp.js` using the template at `.claude/templates/deploy-ftp.js`.
+Create `c:/wamp64/www/$ARGUMENTS/deploy-ftp.js` using the template at `.claude/templates/deploy-ftp.js`.
 
 ## Step 6 — Prompt user to fill credentials
 
@@ -67,7 +67,7 @@ Tell the user:
 ## Step 7 — Commit setup files
 
 ```bash
-cd c:/laragon/www/$ARGUMENTS
+cd c:/wamp64/www/$ARGUMENTS
 git add .gitignore .env.deploy.example deploy-ftp.js package.json package-lock.json
 git commit -m "Add FTP deploy configuration"
 git push
